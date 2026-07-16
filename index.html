@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TokoKita — Belanja mudah, hemat, berkualitas. Temukan produk elektronik, fashion, makanan, dan rumah tangga terbaik dengan harga terjangkau."
+    />
+    <meta
+      name="keywords"
+      content="belanja online, toko online, elektronik, fashion, makanan, rumah tangga, TokoKita"
+    />
+    <meta name="author" content="TokoKita" />
+    <meta
+      property="og:title"
+      content="TokoKita — Belanja Mudah, Hemat Berkualitas"
+    />
+    <meta
+      property="og:description"
+      content="Temukan ribuan produk berkualitas dengan harga terjangkau di TokoKita"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#2563EB" />
+
+    <title>TokoKita — Belanja Mudah, Hemat Berkualitas</title>
+
+    <!-- Google Analytics 4 -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-XXXXXXXXXX");
+    </script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css" />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='10' fill='%232563EB'/><path d='M10 14h3l5 13 5-13h3l-7 17-7-17z' fill='white'/></svg>"
+    />
+  </head>
+  <body>
+    <!-- ===== APP SHELL ===== -->
+    <div id="app">
+      <!-- Fixed Header -->
+      <header class="header" id="app-header" role="banner">
+        <!-- Populated by app.js -->
+      </header>
+
+      <!-- Main Content (SPA Viewport) -->
+      <main id="main-content" role="main" aria-live="polite">
+        <!-- Routes render here -->
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+            flex-direction: column;
+            gap: 16px;
+          "
+        >
+          <div
+            class="loader-spinner"
+            style="
+              width: 44px;
+              height: 44px;
+              border: 3px solid #e5e7eb;
+              border-top-color: #2563eb;
+              border-radius: 50%;
+              animation: spin 0.8s linear infinite;
+            "
+          ></div>
+          <div
+            style="
+              font-size: 14px;
+              color: #6b7280;
+              font-family: Inter, sans-serif;
+            "
+          >
+            Memuat TokoKita...
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer id="app-footer" role="contentinfo">
+        <!-- Populated by app.js -->
+      </footer>
+    </div>
+
+    <!-- Toast Container (outside app for z-index) -->
+    <div
+      id="toast-container"
+      role="region"
+      aria-label="Notifikasi"
+      aria-live="polite"
+    ></div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-top" aria-label="Kembali ke atas">
+      <svg
+        width="18"
+        height="18"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2.5"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M5 10l7-7m0 0l7 7m-7-7v18"
+        />
+      </svg>
+    </button>
+
+    <!-- ===== JAVASCRIPT MODULES (Load Order Matters) ===== -->
+    <!-- 1. Config — No dependencies -->
+    <script src="js/config.js"></script>
+    <!-- 2. Utilities — No dependencies -->
+    <script src="js/utils.js"></script>
+    <!-- 3. Storage — Depends on: config -->
+    <script src="js/storage.js"></script>
+    <!-- 4. Analytics — Depends on: config -->
+    <script src="js/analytics.js"></script>
+    <!-- 5. Product Data — Depends on: config -->
+    <script src="js/data.js"></script>
+    <!-- 6. UI Helpers — Depends on: config, utils -->
+    <script src="js/ui.js"></script>
+    <!-- 7. Auth — Depends on: config, utils, storage, ui -->
+    <script src="js/auth.js"></script>
+    <!-- 8. Cart — Depends on: config, utils, storage, data, ui, analytics -->
+    <script src="js/cart.js"></script>
+    <!-- 9. Product — Depends on: config, utils, data, cart, ui, analytics -->
+    <script src="js/product.js"></script>
+    <!-- 10. Checkout — Depends on: config, utils, storage, cart, auth, ui, analytics -->
+    <script src="js/checkout.js"></script>
+    <!-- 11. Router — Depends on: utils, auth, ui, product, checkout -->
+    <script src="js/router.js"></script>
+    <!-- 12. App Entry Point — Depends on: everything -->
+    <script src="js/app.js"></script>
+
+    <!-- Midtrans Snap.js (loaded last, for real sandbox integration) -->
+    <!-- Note: We use a dummy client key here. A real backend is required for generating snap tokens. -->
+    <script
+      type="text/javascript"
+      src="https://app.sandbox.midtrans.com/snap/snap.js"
+      data-client-key="SB-Mid-client-DUMMY"
+    ></script>
+
+    <!-- Fallback spinner CSS (before main.css loads) -->
+    <style>
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </body>
+</html>
